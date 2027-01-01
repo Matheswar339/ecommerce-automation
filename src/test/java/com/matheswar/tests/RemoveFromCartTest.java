@@ -57,9 +57,18 @@ public class RemoveFromCartTest {
             );
 
             // Step 8: Remove product
-            driver.findElement(
-                By.id("remove-sauce-labs-backpack")
-            ).click();
+            new org.openqa.selenium.support.ui.WebDriverWait(
+    driver, java.time.Duration.ofSeconds(10)
+).ignoring(
+    org.openqa.selenium.StaleElementReferenceException.class
+).until(d -> {
+    d.findElement(
+        By.id("remove-sauce-labs-backpack")
+    ).click();
+    return true;
+});
+                
+        
 
             // Step 9: Verify product is removed
             Assert.assertEquals(
