@@ -20,7 +20,7 @@ public class AddToCartTest {
         WebDriver driver = new ChromeDriver();
 
         try {
-            driver.manage().window().maximize();
+            driver.manage().window().setSize(new org.openqa.selenium.Dimension(1280, 720));
 
             // Step 1: Open website
             driver.get("https://www.saucedemo.com/");
