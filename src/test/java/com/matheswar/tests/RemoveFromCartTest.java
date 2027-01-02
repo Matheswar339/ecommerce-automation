@@ -1,91 +1,50 @@
-package com.matheswar.tests;
+package com.matheswar.pages;
 
+import java.time.Duration;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.Assert;
-import org.testng.annotations.Test;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
-import io.github.bonigarcia.wdm.WebDriverManager;
+public class ProductsPages {
 
-public class RemoveFromCartTest {
+    private WebDriver driver;
+    private WebDriverWait wait;
 
-    @Test
-    public void removeProductFromCartTest() {
+    // Product page locators
+    private By backpackAddButton =
+        By.id("add-to-cart-sauce-labs-backpack");
 
-        WebDriverManager.chromedriver().setup();
+    private By cartButton =
+        By.className("shopping_cart_link");
 
-        WebDriver driver = new ChromeDriver();
+    // Constructor
+    public ProductsPages(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(
+            driver, Duration.ofSeconds(15)
+        );
+    }
 
-        try {
-            // Step 1: Open browser
-            driver.manage().window().setSize(new org.openqa.selenium.Dimension(1280, 720));
+    // Add product to cart
+    public void addBackpackToCart() {
+        wait.until(
+            ExpectedConditions.urlContains("inventory.html")
+        );
 
-            // Step 2: Open SauceDemo
-            driver.get("https://www.saucedemo.com/");
+        wait.until(
+            ExpectedConditions.elementToBeClickable(backpackAddButton)
+        ).click();
+    }
 
-            // Step 3: Login
-            driver.findElement(By.id("user-name"))
-                  .sendKeys("standard_user");
+    // Open shopping cart
+    public void openCart() {
+        wait.until(
+            ExpectedConditions.elementToBeClickable(cartButton)
+        ).click();
 
-            driver.findElement(By.id("password"))
-                  .sendKeys("secret_sauce");
-
-            driver.findElement(By.id("login-button"))
-                  .click();
-
-            // Step 4: Verify login
-            Assert.assertTrue(
-                driver.getCurrentUrl().contains("inventory.html"),
-                "Login failed"
-            );
-
-            // Step 5: Add backpack to cart
-            driver.findElement(
-                By.id("add-to-cart-sauce-labs-backpack")
-            ).click();
-
-            // Step 6: Open shopping cart
-            driver.findElement(By.className("shopping_cart_link"))
-                  .click();
-
-            // Step 7: Verify product is in cart
-            Assert.assertTrue(
-                driver.findElements(By.id("item_4_title_link"))
-                      .size() > 0,
-                "Product was not added to cart"
-            );
-
-            // Step 8: Remove product
-            new org.openqa.selenium.support.ui.WebDriverWait(
-    driver, java.time.Duration.ofSeconds(10)
-).ignoring(
-    org.openqa.selenium.StaleElementReferenceException.class
-).until(d -> {
-    d.findElement(
-        By.id("remove-sauce-labs-backpack")
-    ).click();
-    return true;
-});
-                
-        
-
-            // Step 9: Verify product is removed
-            Assert.assertEquals(
-                driver.findElements(By.id("item_4_title_link"))
-                      .size(),
-                0,
-                "Product was not removed from cart"
-            );
-
-            System.out.println(
-                "Remove from Cart test passed successfully!"
-            );
-
-        } finally {
-            // Close browser after test
-            driver.quit();
-        }
+        wait.until(
+            ExpectedConditions.urlContains("cart.html")
+        );
     }
 }
-
